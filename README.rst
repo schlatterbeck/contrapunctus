@@ -70,3 +70,43 @@ Regeln für Cantus Firmus
 
 Grundton: Finalis
 Leitton: 7. Stufe einen Halbton unter Grundton
+
+AI Usage
+--------
+
+Most of the code originated at a time when coding agents were not yet
+available. This includes the circle of fifth implementation (in
+circle.py), the gregorian modes in gregorian.py and other framework
+things in rhythm.py, tune.py, and gentune.py.
+
+Recently we have coded some checks (in checks.py) with AI support. Often
+this included a short prompt to code a new check together with scans
+(not OCRd text) from german music theory books. In all cases output from
+the coding agent was carefully reviewed line-by-line and in all cases
+regression tests were written by hand that verified that the new
+implementation performed as it was intended.
+
+As the coding agent harness we used aider_ and later pi_ with Claude
+Sonnet from 3.5 to 4.8., later also Claude Opus 4.8. The coding
+conventions in CONVENTIONS.rst stem from the time with aider_, they were
+generated with aider_ from existing code and then adapted by hand.
+
+.. _aider: https://aider.chat
+.. _pi: https://pi.dev
+
+The following checks were implemented with AI support, see the
+docstrings of the respective methods for more information (e.g. a
+reference to the book that specified the check):
+
+- Base class Harmony_Exception with manual adaptations
+- Check_Harmony_Akzentparallelen
+- Check_Harmony_Passing_Tone
+- Check_Harmony_Nachschlagende_Parallelen
+- Check_Melody_Consecutive_Jumps
+- Check_Melody_Daniel_Jump
+- Check_Melody_laMotte_Jump (only a change to the code, original was
+  implemented by hand)
+- Exception_Harmony_Passing_Tone
+- Exception_Harmony_Wechselnote
+- Exception_Harmony_Cambiata
+- Exception_Harmony_Suspension
